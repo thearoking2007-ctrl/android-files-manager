@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_dark"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Normal Top App Bar with Drive Name & Actions -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_explorer"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/liquid_glass_bg"
+        app:navigationIcon="@drawable/ic_recents"
+        app:title="Internal Storage"
+        app:titleTextColor="@color/text_light">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingEnd="8dp">
+
+            <!-- Create New Folder Action -->
+            <ImageButton
+                android:id="@+id/btn_create_folder"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="New Folder"
+                android:src="@drawable/ic_add_folder" />
+
+            <!-- Sort Files Action -->
+            <ImageButton
+                android:id="@+id/btn_explorer_sort"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Sort"
+                android:src="@drawable/ic_sort" />
+
+            <!-- Three-dot overflow menu (always visible) -->
+            <ImageButton
+                android:id="@+id/btn_explorer_overflow"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="More options"
+                android:src="@drawable/ic_more_vert" />
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <!-- Selection Mode Header Bar (visible only when items are selected) -->
+    <LinearLayout
+        android:id="@+id/layout_selection_header"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@color/liquid_glass_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:visibility="gone">
+
+        <!-- Exit Selection -->
+        <ImageButton
+            android:id="@+id/btn_selection_close"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Cancel selection"
+            android:src="@drawable/ic_close"
+            app:tint="@color/text_light" />
+
+        <!-- Count label -->
+        <TextView
+            android:id="@+id/tv_selection_count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="0 selected"
+            android:textColor="@color/liquid_cyan"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <!-- Select All -->
+        <ImageButton
+            android:id="@+id/btn_selection_select_all"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Select all"
+            android:src="@drawable/ic_select_all"
+            app:tint="@color/text_light" />
+
+        <!-- Selection-mode three-dot overflow -->
+        <ImageButton
+            android:id="@+id/btn_selection_overflow"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Selection actions"
+            android:src="@drawable/ic_more_vert"
+            app:tint="@color/text_light" />
+    </LinearLayout>
+
+    <!-- Breadcrumb Navigation Bar -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_breadcrumbs"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@color/surface_dark_card"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:scrollbars="none">
+
+        <TextView
+            android:id="@+id/tv_breadcrumb_path"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:text="Internal Storage"
+            android:textColor="@color/liquid_cyan"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </HorizontalScrollView>
+
+    <!-- Swipe Refresh & File Explorer Recycler -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh_explorer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_explorer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="6dp"
+                android:paddingBottom="80dp" />
+
+            <TextView
+                android:id="@+id/tv_empty_folder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="This folder is empty"
+                android:textColor="@color/text_muted_light"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <!-- Floating Paste Action Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_explorer_paste"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="24dp"
+                android:backgroundTint="@color/liquid_cyan"
+                android:elevation="8dp"
+                android:text="📋 Paste (0 items)"
+                android:textColor="@color/surface_dark"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:cornerRadius="24dp" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+</LinearLayout>

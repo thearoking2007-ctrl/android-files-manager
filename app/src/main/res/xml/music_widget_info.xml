@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="60dp"
+    android:updatePeriodMillis="86400000"
+    android:previewImage="@drawable/ic_music"
+    android:initialLayout="@layout/widget_music_player"
+    android:resizeMode="horizontal"
+    android:widgetCategory="home_screen" />
